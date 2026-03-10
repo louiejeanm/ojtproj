@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Profile | CSU CCIS Instructor Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#dc2626",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#181311",
+                        "neutral-muted": "#392e28",
+                        "text-muted": "#b9a69d",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .sidebar-item-active {
+            background-color: #392e28;
+            border-left: 4px solid #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 border-r border-neutral-muted/20 dark:border-neutral-muted bg-white dark:bg-background-dark flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">CSU CCIS</h2>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-muted transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-neutral-muted/10 dark:bg-neutral-muted border-l-4 border-primary cursor-pointer sidebar-item-active">
+<span class="material-symbols-outlined text-primary">person</span>
+<span class="text-sm font-medium">Faculty Profile</span>
+</div>
+<div class="pt-8 pb-2 px-3">
+<p class="text-xs font-semibold text-text-muted uppercase tracking-wider">System</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-muted transition-colors cursor-pointer group text-red-400">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</div>
+</nav>
+<div class="p-4 border-t border-neutral-muted">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-neutral-muted overflow-hidden" data-alt="Profile picture of Dr. Sarah Jenkins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz1qOfcS5rV9FShQwEKgs4kd-ZANl7Mm_cgRMtEXrLjedKB45xNuQlEQyYKd7nlNQLvLqtxZcPPF2gmle9o1yFIv-AwROCvy1wRiNDP1A9xSsYv8fuudwi59OOBFImU-XW9ZXiF0v9qv7kLYqU1u_Ct5sDrkrvridcBnXnikMlen7jD9jaezCuomy4Cpho3DOSHBmiz8wSZBMZSCvf6X7Cggsr2WpyhpijnBFTIhn8Un0a9fEGP2T9RRm-M3hxLuSUa3T6W9wFS5wm')"></div>
+<div>
+<p class="text-sm font-bold">Dr. Sarah Jenkins</p>
+<p class="text-xs text-text-muted">Senior Instructor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-neutral-muted/20 dark:border-neutral-muted bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex flex-col">
+<h1 class="text-2xl font-bold">Edit Profile</h1>
+<p class="text-sm text-text-muted">Update your public profile and account settings.</p>
+</div>
+<div class="flex gap-3"><button aria-label="Toggle Theme" class="p-2 rounded-lg bg-neutral-muted hover:bg-neutral-muted/80 transition-colors flex items-center justify-center" id="theme-toggle">
+<span class="material-symbols-outlined hidden" id="theme-toggle-dark-icon">dark_mode</span>
+<span class="material-symbols-outlined" id="theme-toggle-light-icon">light_mode</span>
+</button>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg bg-neutral-muted hover:bg-neutral-muted/80 transition-colors">Cancel</button>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg bg-primary hover:bg-primary/90 text-white transition-colors">Save Changes</button>
+</div>
+</header>
+<div class="max-w-4xl mx-auto p-8 space-y-12">
+<!-- Section 1: Personal Information -->
+<section>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">person_outline</span>
+<h2 class="text-xl font-bold">Personal Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-1">
+<p class="text-sm font-medium mb-4">Profile Photo</p>
+<div class="flex flex-col items-center gap-4">
+<div class="size-32 rounded-full border-4 border-neutral-muted overflow-hidden relative group">
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+<img alt="Profile avatar" class="w-full h-full object-cover" data-alt="Headshot of a college professor in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXbrYlcKLwAM2-u_jXqdulOdQ3Uve2r9uqKe9kTp1yLpYKVlmUCTshEvf8yAd11SXjUwtyN2wfITJLGM90jgB8Snq4bWe461sq4dpM5BMXzK685PdVOzJN6sTJJ_oQd0J5TDs5QezGvNYySXGCjkDchm2HvlBbyrcu06oMhzqU9JtIbViUwr10qg9UOyh2jzYV7ZuIxq8gJS4RwoI4iugiouvJKwpXJzYH80XSdnKfX-9W-IpCB-YWftxJ6RJ7GoMNLY5fdUGOLJGr"/>
+</div>
+<button class="text-xs font-bold text-primary hover:underline uppercase tracking-tight">Upload New Photo</button>
+<p class="text-[10px] text-text-muted text-center leading-tight">Allowed formats: JPG, PNG.<br/>Max file size: 2MB.</p>
+</div>
+</div>
+<div class="col-span-2 space-y-4">
+<div class="grid grid-cols-1 gap-4">
+<label class="block">
+<span class="text-sm font-medium text-text-muted">Full Name</span>
+<input class="mt-1 block w-full rounded-lg bg-neutral-muted/10 dark:bg-neutral-muted/30 border-neutral-muted focus:border-primary focus:ring-primary text-slate-900 dark:text-slate-100 p-2.5" type="text" value="Dr. Sarah Jenkins"/>
+</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="block">
+<span class="text-sm font-medium text-text-muted">Email Address</span>
+<input class="mt-1 block w-full rounded-lg bg-neutral-muted/10 dark:bg-neutral-muted/30 border-neutral-muted focus:border-primary focus:ring-primary text-slate-900 dark:text-slate-100 p-2.5" type="email" value="s.jenkins@csuccis.edu.ph"/>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-neutral-muted"/>
+<!-- Section 4: Password & Security -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<h2 class="text-xl font-bold">Password &amp; Security</h2>
+</div>
+<button class="text-sm font-bold text-primary hover:underline">Change Password</button>
+</div>
+<div class="bg-neutral-muted/20 border border-neutral-muted rounded-xl p-6">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<p class="font-bold">Two-Factor Authentication (2FA)</p>
+<p class="text-sm text-text-muted mb-4">Adding an extra layer of security to your account ensures that only you can access your profile.</p>
+<button class="px-4 py-2 text-xs font-bold rounded bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30 transition-colors uppercase tracking-widest">Enable 2FA</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Buttons Bottom -->
+<div class="flex justify-end gap-4 pt-8 pb-12">
+<button class="px-8 py-3 text-sm font-bold rounded-lg bg-neutral-muted hover:bg-neutral-muted/80 transition-colors">Cancel</button>
+<button class="px-8 py-3 text-sm font-bold rounded-lg bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 transition-all">Save Changes</button>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+    // Check initial state
+    if (document.documentElement.classList.contains('dark')) {
+        darkIcon.classList.remove('hidden');
+        lightIcon.classList.add('hidden');
+    } else {
+        lightIcon.classList.remove('hidden');
+        darkIcon.classList.add('hidden');
+    }
+
+    themeToggleBtn.addEventListener('click', function() {
+        document.documentElement.classList.toggle('dark');
+        darkIcon.classList.toggle('hidden');
+        lightIcon.classList.toggle('hidden');
+    });
+</script></body></html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instructor Dashboard - Professor Sarah Jenkins</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#dc2626",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(57, 46, 40, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 91, 19, 0.1);
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    
+        body.light-mode {
+            background-color: #f8f6f6 !important;
+            color: #1e293b !important;
+        }
+        body.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(236, 91, 19, 0.2);
+            backdrop-filter: blur(12px);
+        }
+        body.light-mode header {
+            background-color: rgba(248, 246, 246, 0.8) !important;
+            border-bottom-color: rgba(236, 91, 19, 0.2);
+        }
+        body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode .text-slate-100 {
+            color: #0f172a !important;
+        }
+        body.light-mode .text-slate-300, body.light-mode .text-slate-400 {
+            color: #475569 !important;
+        }
+        body.light-mode .text-slate-500 {
+            color: #64748b !important;
+        }
+        body.light-mode nav {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            border-right-color: rgba(236, 91, 19, 0.1);
+        }
+        body.light-mode input, body.light-mode select, body.light-mode textarea {
+            background-color: rgba(236, 91, 19, 0.05) !important;
+            color: #0f172a !important;
+            border: 1px solid rgba(236, 91, 19, 0.1) !important;
+        }
+        body.light-mode .ring-background-dark {
+            --tw-ring-color: #f8f6f6 !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-primary/20 bg-background-dark/80 backdrop-blur-md px-6 py-3 lg:px-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-100">CSUCCIS</h2>
+</div>
+<div class="hidden md:flex">
+<label class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="h-10 w-64 lg:w-96 rounded-lg border-none bg-primary/10 pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search courses or students" type="text"/>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:gap-6">
+<button class="flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button><button class="flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-primary/20 transition-colors" id="theme-toggle" title="Toggle dark/light mode">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<a href="file:///C:/Users/Jean/Downloads/OJTPROJECTS/INSTRUCTORS%20INTERFACE/logout.html" class="flex items-center justify-center rounded-lg p-2 text-red-400 hover:bg-red-400/20 transition-colors" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</header>
+<main class="flex flex-1 flex-col gap-6 p-6 lg:p-20">
+<!-- Hero Profile Section -->
+<section class="relative overflow-hidden rounded-xl bg-primary/10 p-8 glass-card">
+<div class="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<div class="flex items-center gap-6">
+<div class="size-24 rounded-full border-4 border-primary/30 shadow-xl overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Instructor professional profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC87ocGmpjISjvECecPjL434kVUvl_dD8zaJGaaQKqKR3cOMrHP-IIg3gxdlSH_eyU6H7BhfokJ6UPJWLQoq_6pgu__03dzR7opoSHDj70XMm91GuDJpOXwGZCFat9uQIA7pxRueFqANxDCSiQzDjaHHkbCVHjknFkTrJHsyKVUB65E6KFOLXXmo0BJresdSWkr1-fPAC1yGQtKBx4YXI2xxYey5NR1Q5b656JVKqKkg0ZxzjjqdSyrXPGnYl3bEoRCSS2mdegaLyyu"/>
+</div>
+<div>
+<h1 class="text-3xl font-bold text-slate-100">Professor Sarah Jenkins</h1>
+<p class="text-primary font-medium">Computer Science Department • Senior Instructor</p>
+<div class="mt-2 flex gap-4 text-sm text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">mail</span> s.jenkins@csuccis.edu</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Building C, Office 402</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 font-bold text-white shadow-lg hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">edit</span>
+                            Edit Profile
+                        </button>
+</div>
+</div>
+<!-- Abstract decorative background element -->
+<div class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-primary/20 to-transparent pointer-events-none"></div>
+</section>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+<!-- Left Main Content: Announcement Widget -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<div class="glass-card rounded-xl p-6 shadow-xl">
+<div class="mb-6 flex items-center justify-between border-b border-primary/20 pb-4">
+<h3 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">campaign</span>
+                                Post Announcement
+                            </h3>
+</div>
+<form class="flex flex-col gap-4">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-300">Target Course</label>
+<input class="rounded-lg bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/10 text-slate-700 dark:text-slate-200 focus:ring-primary focus:border-primary" placeholder="e.g., IS 310 - Network Architecture" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-300">Subject</label>
+<input class="rounded-lg bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/10 text-slate-700 dark:text-slate-200 focus:ring-primary focus:border-primary" placeholder="e.g., Midterm Reschedule" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-300">Announcement Content</label>
+<textarea class="rounded-lg bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/10 text-slate-700 dark:text-slate-200 focus:ring-primary focus:border-primary resize-none" placeholder="Write your message here..." rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors flex items-center gap-1" type="button">
+                                <span class="material-symbols-outlined text-xl">image</span>
+                                <span class="text-xs font-medium">Photo</span>
+                            </button>
+<button class="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-primary/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">attach_file</span> Files
+                                    </button>
+<button class="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-primary/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">schedule</span> Schedule
+                                    </button>
+</div>
+<button class="rounded-lg bg-primary px-8 py-2 font-bold text-white shadow-lg hover:brightness-110" type="submit">Post Now</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Side Section: Recent Announcements -->
+<aside class="lg:col-span-6">
+<div class="glass-card sticky top-24 h-fit rounded-xl p-6">
+<h3 class="mb-6 text-xl font-bold text-slate-100">Recent Announcements</h3>
+<div class="flex flex-col gap-6">
+<!-- Announcement Item -->
+<div class="relative pl-6 border-l-2 border-primary/30">
+<div class="absolute -left-[9px] top-0 size-4 rounded-full bg-primary ring-4 ring-background-dark"></div>
+<p class="text-xs font-bold uppercase tracking-wider text-primary">Oct 24, 2023</p>
+<h4 class="mt-1 text-base font-bold text-slate-100">Midterm Exam Update</h4>
+<p class="mt-2 text-sm text-slate-400 line-clamp-3">The midterm examination for IS402 has been moved to Thursday at 2 PM. Please ensure you bring your student ID and a blue book...</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="rounded bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary">IS402</span>
+<button class="text-xs text-slate-500 hover:text-slate-100">Read more</button>
+</div>
+</div>
+<!-- Announcement Item -->
+<div class="relative pl-6 border-l-2 border-primary/30">
+<div class="absolute -left-[9px] top-0 size-4 rounded-full bg-slate-600 ring-4 ring-background-dark"></div>
+<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Oct 20, 2025</p>
+<h4 class="mt-1 text-base font-bold text-slate-100">Guest Lecture: AI Trends</h4>
+<p class="mt-2 text-sm text-slate-400 line-clamp-3">Join us for a special session with Dr. Alan Turing on Friday. We'll be discussing the latest breakthroughs in large language models...</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="rounded bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary">General</span>
+<button class="text-xs text-slate-500 hover:text-slate-100">Read more</button>
+</div>
+</div>
+<!-- Announcement Item -->
+<div class="relative pl-6 border-l-2 border-primary/30">
+<div class="absolute -left-[9px] top-0 size-4 rounded-full bg-slate-600 ring-4 ring-background-dark"></div>
+<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Oct 18, 2025</p>
+<h4 class="mt-1 text-base font-bold text-slate-100">Lab Reports Due</h4>
+<p class="mt-2 text-sm text-slate-400 line-clamp-3">All Week 7 lab reports must be uploaded to the portal by midnight tonight. Late submissions will incur a 10% penalty per day...</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="rounded bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary">IS310</span>
+<button class="text-xs text-slate-500 hover:text-slate-100">Read more</button>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full rounded-lg border border-primary/30 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-white transition-all">
+                            View Announcement Archive
+                        </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Sidebar Navigation (Icons only for clean look on left) -->
+<nav class="fixed left-0 top-[65px] hidden h-[calc(100vh-65px)] w-20 flex-col items-center gap-8 border-r border-primary/10 bg-background-dark/50 py-10 xl:flex">
+<a class="group relative flex items-center justify-center" href="file:///C:/Users/Jean/Downloads/OJTPROJECTS/INSTRUCTORS%20INTERFACE/dashboard.html">
+<span class="material-symbols-outlined text-2xl text-slate-500 group-hover:text-primary transition-colors">grid_view</span>
+<span class="absolute left-16 hidden rounded bg-primary px-2 py-1 text-xs text-white group-hover:block">Dashboard</span>
+</a>
+<a class="group relative flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-2xl text-primary">campaign</span>
+<span class="absolute left-16 hidden rounded bg-primary px-2 py-1 text-xs text-white group-hover:block">Announcement Posting</span>
+</a>
+<div class="mt-auto mb-4">
+<a class="group relative flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-2xl text-slate-500 group-hover:text-primary transition-colors">help</span>
+<span class="absolute left-16 hidden rounded bg-primary px-2 py-1 text-xs text-white group-hover:block">Support</span>
+</a>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="mt-12 border-t border-primary/10 py-6 px-10 text-center">
+<p class="text-xs text-slate-500">© 2026 Caraga State University, Computer Science Department. All rights reserved.</p>
+</footer>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('.material-symbols-outlined');
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        if (body.classList.contains('light-mode')) {
+            icon.textContent = 'light_mode';
+        } else {
+            icon.textContent = 'dark_mode';
+        }
+    });
+</script></body></html>
